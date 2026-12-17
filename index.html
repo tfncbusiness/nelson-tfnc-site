@@ -1,1 +1,456 @@
 
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TF-NC - Comércio Geral, Importação, Exportação e Prestação de Serviços em Angola.">
+<title>TF-NC | Site Institucional</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #f5f6f8;
+  color: #222;
+  line-height: 1.6;
+}
+
+header {
+  background: #101820;
+  color: white;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo-area img {
+  width: 170px;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover { color: #d6a83c; }
+
+.hero {
+  background: linear-gradient(120deg, #101820, #253d4d);
+  color: white;
+  text-align: center;
+  padding: 90px 20px;
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  max-width: 750px;
+  margin: auto;
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  background: #d6a83c;
+  color: #101820;
+  padding: 13px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+section {
+  padding: 65px 7%;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 29px;
+  color: #172b3a;
+  margin-bottom: 35px;
+}
+
+.intro {
+  text-align: center;
+  max-width: 900px;
+  margin: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 9px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+}
+
+.card h3 {
+  color: #b5892d;
+  margin-bottom: 12px;
+}
+
+.dark-section {
+  background: #172b3a;
+  color: white;
+}
+
+.dark-section .section-title {
+  color: white;
+}
+
+.product {
+  background: white;
+  border-radius: 9px;
+  padding: 23px;
+  text-align: center;
+  border-bottom: 4px solid #d6a83c;
+}
+
+.product h3 { color: #172b3a; }
+
+.product p {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.partner-note {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.partner-box {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 25px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+form {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 9px;
+}
+
+form label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: #172b3a;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.contact {
+  background: #e9edf0;
+}
+
+.contact p {
+  margin: 12px 0;
+}
+
+footer {
+  background: #101820;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+}
+
+footer a {
+  color: #e0b64e;
+  text-decoration: none;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #168b4b;
+  color: white;
+  text-decoration: none;
+  padding: 13px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #777;
+}
+
+@media(max-width:600px) {
+  header { justify-content: center; }
+  nav { justify-content: center; }
+  .hero h1 { font-size: 29px; }
+  section { padding: 45px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo-area">
+    <img src="logo-tfnc.png" alt="Logótipo TF-NC"
+    onerror="this.style.display='none'">
+  </div>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#empresa">Empresa</a>
+    <a href="#servicos">Actividades</a>
+    <a href="#futurelife">FUTURELIFE</a>
+    <a href="#parceiros">Parceiros</a>
+    <a href="#contactos">Contactos</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <h1>TF-NC</h1>
+  <p>Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
+  <p>Conectamos oportunidades, mercados e parceiros para construir relações comerciais sustentáveis.</p>
+  <a href="#empresa" class="btn">Conheça a nossa empresa</a>
+</section>
+
+<section id="empresa">
+  <h2 class="section-title">Quem Somos</h2>
+  <div class="intro">
+    <p>
+      A TF-NC é uma empresa angolana orientada para o comércio geral,
+      importação, exportação e prestação de serviços.
+      Procuramos estabelecer relações comerciais com fabricantes,
+      fornecedores, distribuidores, investidores e parceiros nacionais
+      e internacionais.
+    </p>
+    <br>
+    <p>
+      A nossa visão é contribuir para o desenvolvimento económico,
+      facilitar o acesso a produtos e serviços e criar oportunidades
+      de negócio entre Angola e os mercados internacionais.
+    </p>
+  </div>
+</section>
+
+<section class="dark-section" id="servicos">
+  <h2 class="section-title">As Nossas Actividades</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Comércio Geral</h3>
+      <p>Comercialização, distribuição e representação de produtos.</p>
+    </div>
+    <div class="card">
+      <h3>Importação</h3>
+      <p>Procura e aquisição de produtos junto de fabricantes e fornecedores internacionais.</p>
+    </div>
+    <div class="card">
+      <h3>Exportação</h3>
+      <p>Desenvolvimento de oportunidades comerciais para produtos e mercados.</p>
+    </div>
+    <div class="card">
+      <h3>Prestação de Serviços</h3>
+      <p>Serviços comerciais, apoio operacional e soluções empresariais.</p>
+    </div>
+    <div class="card">
+      <h3>Representação Comercial</h3>
+      <p>Cooperação com marcas, fabricantes e distribuidores interessados no mercado angolano.</p>
+    </div>
+    <div class="card">
+      <h3>Distribuição</h3>
+      <p>Desenvolvimento de canais de distribuição e comercialização em Angola.</p>
+    </div>
+  </div>
+</section>
+
+<section id="futurelife">
+  <h2 class="section-title">Projecto FUTURELIFE</h2>
+  <div class="intro">
+    <p>
+      A TF-NC pretende desenvolver oportunidades de cooperação
+      comercial para a introdução e distribuição de produtos
+      FUTURELIFE no mercado angolano, mediante autorização e
+      acordo com os titulares da marca.
+    </p>
+    <br>
+    <p>
+      Estamos interessados em estabelecer contacto com o fabricante,
+      fornecedores autorizados e parceiros comerciais.
+    </p>
+  </div>
+
+  <br><br>
+  <div class="cards">
+    <div class="product"><h3>High Energy</h3><p>Nutrição e energia.</p></div>
+    <div class="product"><h3>Smart Oats</h3><p>Produtos à base de aveia.</p></div>
+    <div class="product"><h3>High Energy Shake</h3><p>Bebida nutricional.</p></div>
+    <div class="product"><h3>Beauty Food Collagen 28 Day</h3><p>Produto da linha de colagénio.</p></div>
+    <div class="product"><h3>High Protein</h3><p>Nutrição com proteína.</p></div>
+    <div class="product"><h3>Crunch Granola</h3><p>Granola crocante.</p></div>
+    <div class="product"><h3>Mother Food</h3><p>Produto da linha de nutrição materna.</p></div>
+    <div class="product"><h3>Bran + Flakes</h3><p>Cereais e fibras.</p></div>
+  </div>
+</section>
+
+<section class="dark-section" id="parceiros">
+  <h2 class="section-title">Parcerias Nacionais e Internacionais</h2>
+  <p class="partner-note">
+    Procuramos estabelecer relações com empresas, fabricantes,
+    distribuidores, fornecedores e investidores.
+  </p>
+
+  <div class="cards">
+    <div class="partner-box">
+      <h3>🇦🇴 Parceiros Nacionais</h3>
+      <p>Empresas, instituições, distribuidores e fornecedores em Angola.</p>
+    </div>
+    <div class="partner-box">
+      <h3>🌍 Parceiros Internacionais</h3>
+      <p>Fabricantes, exportadores, importadores e representantes comerciais de outros países.</p>
+    </div>
+  </div>
+
+  <p class="partner-note" style="margin-top:25px">
+    As oportunidades de parceria estão sujeitas a avaliação,
+    negociação e formalização de acordos.
+  </p>
+</section>
+
+<section id="contactos">
+  <h2 class="section-title">Seja Nosso Parceiro</h2>
+  <form id="partnerForm">
+    <label>Nome completo / Empresa</label>
+    <input type="text" id="nome" required>
+
+    <label>País</label>
+    <input type="text" id="pais" required>
+
+    <label>Código do país e telefone</label>
+    <input type="tel" id="telefone" placeholder="+244 900 000 000">
+
+    <label>Endereço de e-mail</label>
+    <input type="email" id="email" required>
+
+    <label>Tipo de parceria</label>
+    <select id="tipo" required>
+      <option value="">Seleccione</option>
+      <option>Fornecedor</option>
+      <option>Fabricante</option>
+      <option>Distribuidor</option>
+      <option>Importador / Exportador</option>
+      <option>Investidor</option>
+      <option>Representante comercial</option>
+      <option>Outro</option>
+    </select>
+
+    <label>Mensagem / Proposta comercial</label>
+    <textarea id="mensagem" rows="5" required></textarea>
+
+    <button type="submit">Enviar proposta por e-mail</button>
+  </form>
+</section>
+
+<section class="contact">
+  <h2 class="section-title">Contactos Institucionais</h2>
+  <div class="intro">
+    <p><strong>Empresa:</strong> TF-NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
+    <p><strong>NIF:</strong> 3000163139</p>
+    <p><strong>Telefone:</strong> +244 925 199 386</p>
+    <p><strong>E-mail:</strong> tfnccomerciogeralimportacaoexp@gmail.com</p>
+    <p><strong>Endereço:</strong> Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Angola.</p>
+    <a class="btn" href="https://wa.me/244925199386">Contactar pelo WhatsApp</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>TF-NC</strong> | Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
+  <p>Angola | Luanda</p>
+  <p>© 2026 TF-NC. Todos os direitos reservados.</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/244925199386">WhatsApp</a>
+
+<script>
+document.getElementById("partnerForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nome = document.getElementById("nome").value;
+  const pais = document.getElementById("pais").value;
+  const telefone = document.getElementById("telefone").value;
+  const email = document.getElementById("email").value;
+  const tipo = document.getElementById("tipo").value;
+  const mensagem = document.getElementById("mensagem").value;
+
+  const assunto = encodeURIComponent("Nova proposta de parceria - TF-NC");
+
+  const corpo = encodeURIComponent(
+    "Nome/Empresa: " + nome +
+    "\nPaís: " + pais +
+    "\nTelefone: " + telefone +
+    "\nE-mail: " + email +
+    "\nTipo de parceria: " + tipo +
+    "\nMensagem: " + mensagem
+  );
+
+  window.location.href =
+    "mailto:tfnccomerciogeralimportacaoexp@gmail.com?subject=" +
+    assunto + "&body=" + corpo;
+});
+</script>
+
+</body>
+</html>
