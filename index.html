@@ -1,240 +1,177 @@
 
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TF-NC - Comércio Geral, Importação, Exportação e Prestação de Serviços em Angola.">
-<title>TF-NC | Site Institucional</title>
+<meta name="theme-color" content="#111111">
+<title>TF-NC | Comércio Geral, Importação e Exportação</title>
+<meta name="description" content="TF-NC - Comércio Geral, Exportação, Importação e Prestação de Serviços em Angola.">
 
 <style>
+:root {
+--preto:#111;
+--dourado:#c9a227;
+--cinza:#f4f4f4;
+--branco:#fff;
+--texto:#333;
+}
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+scroll-behavior:smooth;
 }
-
-html { scroll-behavior: smooth; }
-
 body {
-  background: #f5f6f8;
-  color: #222;
-  line-height: 1.6;
+background:#fff;
+color:var(--texto);
+line-height:1.6;
 }
-
+a {text-decoration:none;color:inherit;}
 header {
-  background: #101820;
-  color: white;
-  padding: 16px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+background:var(--preto);
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+border-bottom:3px solid var(--dourado);
 }
-
-.logo-area img {
-  width: 170px;
-  max-height: 85px;
-  object-fit: contain;
+.topo {
+max-width:1200px;
+margin:auto;
+padding:14px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
 }
-
-.logo-area {
-  display: flex;
-  align-items: center;
+.logo {
+font-size:25px;
+font-weight:bold;
+letter-spacing:2px;
+color:white;
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+.logo span {color:var(--dourado);}
+.logo small {
+display:block;
+font-size:10px;
+letter-spacing:4px;
+color:#ccc;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
+.menu {
+display:flex;
+align-items:center;
+gap:18px;
 }
-
-nav a:hover { color: #d6a83c; }
-
+.menu a {
+color:white;
+font-size:13px;
+}
+.menu a:hover {color:var(--dourado);}
+.menu-btn {
+display:none;
+background:none;
+color:white;
+border:none;
+font-size:29px;
+cursor:pointer;
+}
 .hero {
-  background: linear-gradient(120deg, #101820, #253d4d);
-  color: white;
-  text-align: center;
-  padding: 90px 20px;
+min-height:530px;
+display:flex;
+align-items:center;
+background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.45)),url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85") center/cover;
+color:white;
+padding:70px 8%;
 }
-
+.hero-content {max-width:750px;}
 .hero h1 {
-  font-size: 38px;
-  margin-bottom: 15px;
+font-size:clamp(32px,5vw,55px);
+line-height:1.15;
+margin-bottom:20px;
 }
-
+.hero h1 span {color:var(--dourado);}
 .hero p {
-  max-width: 750px;
-  margin: auto;
-  font-size: 18px;
+font-size:17px;
+margin-bottom:28px;
 }
-
 .btn {
-  display: inline-block;
-  background: #d6a83c;
-  color: #101820;
-  padding: 13px 25px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 25px;
+display:inline-block;
+background:var(--dourado);
+color:#111;
+padding:13px 24px;
+border-radius:4px;
+font-weight:bold;
+border:1px solid var(--dourado);
+cursor:pointer;
 }
-
+.btn-outline {
+background:transparent;
+color:white;
+border-color:white;
+margin-left:8px;
+}
 section {
-  padding: 65px 7%;
+padding:75px 7%;
+scroll-margin-top:75px;
 }
-
+.container {
+max-width:1150px;
+margin:auto;
+}
 .section-title {
-  text-align: center;
-  font-size: 29px;
-  color: #172b3a;
-  margin-bottom: 35px;
+text-align:center;
+margin-bottom:40px;
 }
-
-.intro {
-  text-align: center;
-  max-width: 900px;
-  margin: auto;
+.section-title h2 {
+font-size:30px;
+color:var(--preto);
+margin-bottom:10px;
 }
-
+.section-title h2 span {color:var(--dourado);}
+.linha {
+width:65px;
+height:3px;
+background:var(--dourado);
+margin:12px auto;
+}
+.sobre-grid {
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+.sobre-texto h3 {
+font-size:25px;
+margin-bottom:15px;
+color:var(--preto);
+}
+.sobre-texto p {margin-bottom:15px;}
+.sobre-imagem {
+min-height:300px;
+border-radius:8px;
+background:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85") center/cover;
+}
+.servicos {background:var(--cinza);}
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 22px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
 }
-
 .card {
-  background: white;
-  padding: 25px;
-  border-radius: 9px;
-  box-shadow: 0 3px 12px rgba(0,0,0,.07);
+background:white;
+padding:28px 23px;
+border-radius:7px;
+border-bottom:3px solid var(--dourado);
+box-shadow:0 3px 15px rgba(0,0,0,.06);
 }
-
+.card .icone {
+font-size:32px;
+margin-bottom:15px;
+}
 .card h3 {
-  color: #b5892d;
-  margin-bottom: 12px;
-}
-
-.dark-section {
-  background: #172b3a;
-  color: white;
-}
-
-.dark-section .section-title {
-  color: white;
-}
-
-.product {
-  background: white;
-  border-radius: 9px;
-  padding: 23px;
-  text-align: center;
-  border-bottom: 4px solid #d6a83c;
-}
-
-.product h3 { color: #172b3a; }
-
-.product p {
-  font-size: 14px;
-  margin-top: 8px;
-}
-
-.partner-note {
-  text-align: center;
-  margin-bottom: 25px;
-}
-
-.partner-box {
-  background: white;
-  border: 1px solid #ddd;
-  padding: 25px;
-  border-radius: 8px;
-  text-align: center;
-}
-
-form {
-  max-width: 700px;
-  margin: auto;
-  background: white;
-  padding: 30px;
-  border-radius: 9px;
-}
-
-form label {
-  display: block;
-  margin-top: 15px;
-  font-weight: bold;
-}
-
-form input, form select, form textarea {
-  width: 100%;
-  padding: 12px;
-  margin-top: 6px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-}
-
-form button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 20px;
-  background: #172b3a;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.contact {
-  background: #e9edf0;
-}
-
-.contact p {
-  margin: 12px 0;
-}
-
-footer {
-  background: #101820;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  font-size: 13px;
-}
-
-footer a {
-  color: #e0b64e;
-  text-decoration: none;
-}
-
-.whatsapp {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  background: #168b4b;
-  color: white;
-  text-decoration: none;
-  padding: 13px 18px;
-  border-radius: 30px;
-  font-weight: bold;
-  box-shadow: 0 3px 10px #777;
-}
-
-@media(max-width:600px) {
-  header { justify-content: center; }
-  nav { justify-content: center; }
-  .hero h1 { font-size: 29px; }
-  section { padding: 45px 5%; }
+color:var(--preto);
+margin-bottom:10px;
 }
 </style>
 </head>
@@ -242,222 +179,579 @@ footer a {
 <body>
 
 <header>
-  <img src="imagens/logo-tfnc.jpg"
-     alt="Logótipo TF-NC"
-     class="logo-tfnc">
-  <div class="logo-area"> .logo-tfnc {
-  width: 150px;
-  height: auto;
-  object-fit: contain;
-}
-    <img src="logo-tfnc.png" alt="Logótipo TF-NC"
-    onerror="this.style.display='none'">
-  </div>
+<div class="topo">
+<a href="#inicio" class="logo">
+TF-NC
+<small>COMÉRCIO GERAL</small>
+</a>
 
-  <nav>
-    <a href="#inicio">Início</a>
-    <a href="#empresa">Empresa</a>
-    <a href="#servicos">Actividades</a>
-    <a href="#futurelife">FUTURELIFE</a>
-    <a href="#parceiros">Parceiros</a>
-    <a href="#contactos">Contactos</a>
-  </nav>
+<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+
+<nav class="menu" id="menu">
+<a href="#inicio">Início</a>
+<a href="#sobre">Empresa</a>
+<a href="#servicos">Serviços</a>
+<a href="#parceiros">Parceiros</a>
+<a href="#futurelife">FUTURELIFE</a>
+<a href="#negociacao">Negociação</a>
+<a href="#contactos">Contactos</a>
+</nav>
+</div>
 </header>
 
 <main>
 
 <section class="hero" id="inicio">
-  <h1>TF-NC</h1>
-  <p>Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
-  <p>Conectamos oportunidades, mercados e parceiros para construir relações comerciais sustentáveis.</p>
-  <a href="#empresa" class="btn">Conheça a nossa empresa</a>
+<div class="hero-content">
+<h1>Conectamos Angola <span>aos mercados internacionais.</span></h1>
+<p>
+Soluções comerciais, importação, exportação,
+distribuição e prestação de serviços.
+Construímos relações comerciais sustentáveis
+com parceiros nacionais e internacionais.
+</p>
+<a href="#sobre" class="btn">Conheça a TF-NC</a>
+<a href="#negociacao" class="btn btn-outline">Seja nosso parceiro</a>
+</div>
 </section>
 
-<section id="empresa">
-  <h2 class="section-title">Quem Somos</h2>
-  <div class="intro">
-    <p>
-      A TF-NC é uma empresa angolana orientada para o comércio geral,
-      importação, exportação e prestação de serviços.
-      Procuramos estabelecer relações comerciais com fabricantes,
-      fornecedores, distribuidores, investidores e parceiros nacionais
-      e internacionais.
-    </p>
-    <br>
-    <p>
-      A nossa visão é contribuir para o desenvolvimento económico,
-      facilitar o acesso a produtos e serviços e criar oportunidades
-      de negócio entre Angola e os mercados internacionais.
-    </p>
-  </div>
+<section id="sobre">
+<div class="container">
+<div class="section-title">
+<h2>Sobre a <span>TF-NC</span></h2>
+<div class="linha"></div>
+<p>Identidade, compromisso e visão empresarial.</p>
+</div>
+
+<div class="sobre-grid">
+<div class="sobre-texto">
+<h3>Uma empresa orientada para oportunidades.</h3>
+<p>
+A TF-NC Comércio Geral, Exportação, Importação
+e Prestação de Serviços, LDA é uma iniciativa
+empresarial angolana orientada para o desenvolvimento
+de relações comerciais e identificação de oportunidades
+de negócio.
+</p>
+<p>
+Procuramos estabelecer parcerias estratégicas com
+empresas nacionais e internacionais, promovendo
+soluções comerciais adaptadas às necessidades
+do mercado angolano.
+</p>
+<p>
+A nossa atuação assenta na transparência,
+responsabilidade, confiança e compromisso
+com os nossos parceiros.
+</p>
+</div>
+<div class="sobre-imagem"></div>
+</div>
+</div>
 </section>
 
-<section class="dark-section" id="servicos">
-  <h2 class="section-title">As Nossas Actividades</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>Comércio Geral</h3>
-      <p>Comercialização, distribuição e representação de produtos.</p>
-    </div>
-    <div class="card">
-      <h3>Importação</h3>
-      <p>Procura e aquisição de produtos junto de fabricantes e fornecedores internacionais.</p>
-    </div>
-    <div class="card">
-      <h3>Exportação</h3>
-      <p>Desenvolvimento de oportunidades comerciais para produtos e mercados.</p>
-    </div>
-    <div class="card">
-      <h3>Prestação de Serviços</h3>
-      <p>Serviços comerciais, apoio operacional e soluções empresariais.</p>
-    </div>
-    <div class="card">
-      <h3>Representação Comercial</h3>
-      <p>Cooperação com marcas, fabricantes e distribuidores interessados no mercado angolano.</p>
-    </div>
-    <div class="card">
-      <h3>Distribuição</h3>
-      <p>Desenvolvimento de canais de distribuição e comercialização em Angola.</p>
-    </div>
-  </div>
+<section class="servicos" id="servicos">
+<div class="container">
+<div class="section-title">
+<h2>Áreas de <span>Atuação</span></h2>
+<div class="linha"></div>
+<p>Serviços e soluções comerciais.</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<div class="icone">🌍</div>
+<h3>Importação</h3>
+<p>Identificação de fabricantes e fornecedores internacionais para aquisição de produtos destinados ao mercado angolano.</p>
+</div>
+
+<div class="card">
+<div class="icone">🚢</div>
+<h3>Exportação</h3>
+<p>Desenvolvimento de oportunidades comerciais para promoção e comercialização de produtos nos mercados internacionais.</p>
+</div>
+
+<div class="card">
+<div class="icone">🤝</div>
+<h3>Representação Comercial</h3>
+<p>Aproximação entre fabricantes, marcas, distribuidores, clientes e potenciais parceiros comerciais.</p>
+</div>
+
+<div class="card">
+<div class="icone">📦</div>
+<h3>Distribuição</h3>
+<p>Desenvolvimento de soluções de fornecimento e distribuição de produtos no mercado nacional.</p>
+</div>
+
+<div class="card">
+<div class="icone">🏢</div>
+<h3>Comércio Geral</h3>
+<p>Comercialização de produtos e desenvolvimento de oportunidades em diferentes segmentos de atividade económica.</p>
+</div>
+
+<div class="card">
+<div class="icone">💼</div>
+<h3>Prestação de Serviços</h3>
+<p>Serviços de apoio comercial, intermediação e outras atividades enquadradas no objeto social da empresa.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section id="futurelife">
-  <h2 class="section-title">Projecto FUTURELIFE</h2>
-  <div class="intro">
-    <p>
-      A TF-NC pretende desenvolver oportunidades de cooperação
-      comercial para a introdução e distribuição de produtos
-      FUTURELIFE no mercado angolano, mediante autorização e
-      acordo com os titulares da marca.
-    </p>
-    <br>
-    <p>
-      Estamos interessados em estabelecer contacto com o fabricante,
-      fornecedores autorizados e parceiros comerciais.
-    </p>
-  </div>
 
-  <br><br>
-  <div class="cards">
-    <div class="product"><h3>High Energy</h3><p>Nutrição e energia.</p></div>
-    <div class="product"><h3>Smart Oats</h3><p>Produtos à base de aveia.</p></div>
-    <div class="product"><h3>High Energy Shake</h3><p>Bebida nutricional.</p></div>
-    <div class="product"><h3>Beauty Food Collagen 28 Day</h3><p>Produto da linha de colagénio.</p></div>
-    <div class="product"><h3>High Protein</h3><p>Nutrição com proteína.</p></div>
-    <div class="product"><h3>Crunch Granola</h3><p>Granola crocante.</p></div>
-    <div class="product"><h3>Mother Food</h3><p>Produto da linha de nutrição materna.</p></div>
-    <div class="product"><h3>Bran + Flakes</h3><p>Cereais e fibras.</p></div>
-  </div>
+<!-- PARCEIROS -->
+
+<section id="parceiros">
+<div class="container">
+
+<div class="section-title">
+<h2>Rede de <span>Parceiros</span></h2>
+<div class="linha"></div>
+<p>Conectamos oportunidades comerciais nacionais e internacionais.</p>
+</div>
+
+<div class="parceiro-box">
+<h3>🇦🇴 Parceiros Nacionais</h3>
+<p>
+Procuramos estabelecer relações comerciais com empresas,
+fornecedores, distribuidores, supermercados, indústrias
+e instituições que operam em Angola.
+</p>
+
+<div class="parceiro-lista">
+<div class="parceiro-item">Fornecedores nacionais</div>
+<div class="parceiro-item">Distribuidores</div>
+<div class="parceiro-item">Supermercados</div>
+<div class="parceiro-item">Empresas industriais</div>
+<div class="parceiro-item">Clientes institucionais</div>
+</div>
+</div>
+
+<div class="parceiro-box">
+<h3>🌐 Parceiros Internacionais</h3>
+<p>
+Procuramos fabricantes, marcas, exportadores e distribuidores
+interessados em desenvolver oportunidades comerciais em Angola.
+</p>
+
+<div class="parceiro-lista">
+<div class="parceiro-item">África do Sul</div>
+<div class="parceiro-item">Portugal</div>
+<div class="parceiro-item">Brasil</div>
+<div class="parceiro-item">China</div>
+<div class="parceiro-item">Emirados Árabes Unidos</div>
+<div class="parceiro-item">Outros mercados</div>
+</div>
+</div>
+
+</div>
 </section>
 
-<section class="dark-section" id="parceiros">
-  <h2 class="section-title">Parcerias Nacionais e Internacionais</h2>
-  <p class="partner-note">
-    Procuramos estabelecer relações com empresas, fabricantes,
-    distribuidores, fornecedores e investidores.
-  </p>
+<!-- FUTURELIFE -->
 
-  <div class="cards">
-    <div class="partner-box">
-      <h3>🇦🇴 Parceiros Nacionais</h3>
-      <p>Empresas, instituições, distribuidores e fornecedores em Angola.</p>
-    </div>
-    <div class="partner-box">
-      <h3>🌍 Parceiros Internacionais</h3>
-      <p>Fabricantes, exportadores, importadores e representantes comerciais de outros países.</p>
-    </div>
-  </div>
+<section class="futurelife" id="futurelife">
+<div class="container">
 
-  <p class="partner-note" style="margin-top:25px">
-    As oportunidades de parceria estão sujeitas a avaliação,
-    negociação e formalização de acordos.
-  </p>
+<div class="section-title">
+<h2>Oportunidade Comercial <span>FUTURELIFE</span></h2>
+<div class="linha"></div>
+</div>
+
+<div class="futurelife-intro">
+<p>
+A TF-NC pretende desenvolver uma oportunidade comercial
+relacionada com a marca FUTURELIFE, com foco no mercado
+angolano e na identificação de soluções de fornecimento,
+distribuição e representação.
+</p>
+
+<br>
+
+<p>
+O objetivo é estabelecer contacto institucional com os
+responsáveis comerciais da marca, conhecer as condições
+de fornecimento, os requisitos de distribuição e as
+possibilidades de colaboração empresarial.
+</p>
+</div>
+
+<div class="futurelife-grid">
+
+<div class="produto">
+<h3>High Energy</h3>
+<p>Produto da linha de nutrição energética.</p>
+</div>
+
+<div class="produto">
+<h3>Smart Oats</h3>
+<p>Produto à base de aveia.</p>
+</div>
+
+<div class="produto">
+<h3>High Energy Shake</h3>
+<p>Produto da linha de shakes energéticos.</p>
+</div>
+
+<div class="produto">
+<h3>Beauty Food Collagen 28 Day</h3>
+<p>Produto da linha de beleza e nutrição.</p>
+</div>
+
+<div class="produto">
+<h3>High Protein</h3>
+<p>Produto da linha de proteínas.</p>
+</div>
+
+<div class="produto">
+<h3>Crunch Granola</h3>
+<p>Produto da linha de granola.</p>
+</div>
+
+<div class="produto">
+<h3>Mother Food</h3>
+<p>Produto da linha de nutrição materna.</p>
+</div>
+
+<div class="produto">
+<h3>Bran + Flakes</h3>
+<p>Produto da linha de cereais e fibras.</p>
+</div>
+
+</div>
+
+<p class="futurelife-nota">
+Os produtos e a marca FUTURELIFE são propriedade
+dos respetivos titulares. A apresentação desta
+oportunidade não constitui declaração de representação
+ou distribuição oficialmente autorizada.
+</p>
+
+<div style="text-align:center;margin-top:30px;">
+<a href="#negociacao" class="btn">
+Contactar sobre FUTURELIFE
+</a>
+</div>
+
+</div>
 </section>
 
-<section id="contactos">
-  <h2 class="section-title">Seja Nosso Parceiro</h2>
-  <form id="partnerForm">
-    <label>Nome completo / Empresa</label>
-    <input type="text" id="nome" required>
 
-    <label>País</label>
-    <input type="text" id="pais" required>
+<!-- FORMULÁRIO DE NEGOCIAÇÃO -->
 
-    <label>Código do país e telefone</label>
-    <input type="tel" id="telefone" placeholder="+244 900 000 000">
+<section class="negociacao" id="negociacao">
+<div class="container">
 
-    <label>Endereço de e-mail</label>
-    <input type="email" id="email" required>
+<div class="section-title">
+<h2>Negociação e <span>Parcerias</span></h2>
+<div class="linha"></div>
+<p>Entre em contacto com a TF-NC para apresentar a sua proposta comercial.</p>
+</div>
 
-    <label>Tipo de parceria</label>
-    <select id="tipo" required>
-      <option value="">Seleccione</option>
-      <option>Fornecedor</option>
-      <option>Fabricante</option>
-      <option>Distribuidor</option>
-      <option>Importador / Exportador</option>
-      <option>Investidor</option>
-      <option>Representante comercial</option>
-      <option>Outro</option>
-    </select>
+<form class="formulario" id="formParceiro">
 
-    <label>Mensagem / Proposta comercial</label>
-    <textarea id="mensagem" rows="5" required></textarea>
+<h3>Formulário de contacto empresarial</h3>
 
-    <button type="submit">Enviar proposta por e-mail</button>
-  </form>
+<div class="form-grid">
+
+<div class="campo">
+<label>Nome completo / Empresa</label>
+<input type="text" id="nome" required placeholder="Nome ou empresa">
+</div>
+
+<div class="campo">
+<label>Email</label>
+<input type="email" id="email" required placeholder="email@empresa.com">
+</div>
+
+<div class="campo largura-total">
+<label>País de origem</label>
+<div class="pais-grupo">
+<div class="bandeira" id="bandeira">🌍</div>
+<input list="listaPaises" id="pais" required placeholder="Escreva o nome do país">
+<datalist id="listaPaises">
+<option value="Angola">
+<option value="África do Sul">
+<option value="Portugal">
+<option value="Brasil">
+<option value="China">
+<option value="Estados Unidos">
+<option value="Reino Unido">
+<option value="Alemanha">
+<option value="França">
+<option value="Espanha">
+<option value="Itália">
+<option value="Emirados Árabes Unidos">
+<option value="Moçambique">
+<option value="Namíbia">
+<option value="Zâmbia">
+<option value="Nigéria">
+<option value="Índia">
+<option value="Turquia">
+<option value="Japão">
+<option value="Canadá">
+<option value="Argentina">
+<option value="Cabo Verde">
+<option value="São Tomé e Príncipe">
+</datalist>
+</div>
+</div>
+
+<div class="campo">
+<label>Telefone / WhatsApp</label>
+<input type="tel" id="telefone" placeholder="+244 ...">
+</div>
+
+<div class="campo">
+<label>Tipo de contacto</label>
+<select id="tipo" required>
+<option value="">Selecione</option>
+<option>Fornecedor</option>
+<option>Fabricante</option>
+<option>Distribuidor</option>
+<option>Representante comercial</option>
+<option>Cliente</option>
+<option>Investidor</option>
+<option>Outro</option>
+</select>
+</div>
+
+<div class="campo largura-total">
+<label>Área de interesse</label>
+<select id="area" required>
+<option value="">Selecione a área</option>
+<option>Importação</option>
+<option>Exportação</option>
+<option>Comércio Geral</option>
+<option>Representação Comercial</option>
+<option>Distribuição</option>
+<option>FUTURELIFE</option>
+<option>Prestação de Serviços</option>
+<option>Outra oportunidade</option>
+</select>
+</div>
+
+<div class="campo largura-total">
+<label>Apresentação da proposta</label>
+<textarea id="mensagem" required placeholder="Descreva a sua empresa, produtos ou proposta de parceria..."></textarea>
+</div>
+
+<div class="campo largura-total">
+<button type="submit" class="btn">Enviar proposta por email</button>
+</div>
+
+</div>
+</form>
+</div>
 </section>
 
-<section class="contact">
-  <h2 class="section-title">Contactos Institucionais</h2>
-  <div class="intro">
-    <p><strong>Empresa:</strong> TF-NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
-    <p><strong>NIF:</strong> 3000163139</p>
-    <p><strong>Telefone:</strong> +244 925 199 386</p>
-    <p><strong>E-mail:</strong> tfnccomerciogeralimportacaoexp@gmail.com</p>
-    <p><strong>Endereço:</strong> Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Angola.</p>
-    <a class="btn" href="https://wa.me/244925199386">Contactar pelo WhatsApp</a>
-  </div>
+<!-- CONTACTOS -->
+
+<section class="contactos" id="contactos">
+<div class="container">
+
+<div class="section-title">
+<h2>Contactos <span>Institucionais</span></h2>
+<div class="linha"></div>
+<p>Estamos disponíveis para receber propostas e estabelecer parcerias.</p>
+</div>
+
+<div class="contactos-grid">
+
+<div class="contacto-card">
+<div class="icone">📍</div>
+<h3>Localização</h3>
+<p>Rua General Monteiro, s/n.º</p>
+<p>Município do Hoji-Ya-Henda</p>
+<p>Luanda, Angola</p>
+</div>
+
+<div class="contacto-card">
+<div class="icone">📞</div>
+<h3>Telefone / WhatsApp</h3>
+<p>+244 925 199 386</p>
+</div>
+
+<div class="contacto-card">
+<div class="icone">✉️</div>
+<h3>Email institucional</h3>
+<p>tfnccomerciogeralimportacaoexp@gmail.com</p>
+</div>
+
+</div>
+</div>
 </section>
 
 </main>
 
+<!-- RODAPÉ -->
+
 <footer>
-  <p><strong>TF-NC</strong> | Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</p>
-  <p>Angola | Luanda</p>
-  <p>© 2026 TF-NC. Todos os direitos reservados.</p>
+<div class="footer-grid">
+
+<div>
+<h3>TF-NC</h3>
+<p>
+Comércio Geral, Exportação, Importação
+e Prestação de Serviços, LDA.
+</p>
+<p style="margin-top:12px;">
+Conectando oportunidades comerciais
+entre Angola e os mercados internacionais.
+</p>
+</div>
+
+<div class="footer-links">
+<h3>Navegação</h3>
+<a href="#inicio">Início</a>
+<a href="#sobre">Sobre a empresa</a>
+<a href="#servicos">Serviços</a>
+<a href="#parceiros">Parceiros</a>
+<a href="#futurelife">FUTURELIFE</a>
+<a href="#negociacao">Negociação</a>
+</div>
+
+<div>
+<h3>Contactos</h3>
+<p>NIF: 3000163139</p>
+<p>Telefone: +244 925 199 386</p>
+<p>Luanda, Angola</p>
+<p>tfnccomerciogeralimportacaoexp@gmail.com</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<p>© <span id="ano"></span> TF-NC. Todos os direitos reservados.</p>
+<p>Comércio Geral | Importação | Exportação | Serviços</p>
+</div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/244925199386">WhatsApp</a>
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/244925199386"
+target="_blank"
+rel="noopener"
+aria-label="Contactar pelo WhatsApp">☏</a>
+
+<!-- JAVASCRIPT -->
 
 <script>
-document.getElementById("partnerForm").addEventListener("submit", function(e) {
-  e.preventDefault();
 
-  const nome = document.getElementById("nome").value;
-  const pais = document.getElementById("pais").value;
-  const telefone = document.getElementById("telefone").value;
-  const email = document.getElementById("email").value;
-  const tipo = document.getElementById("tipo").value;
-  const mensagem = document.getElementById("mensagem").value;
+// MENU PARA TELEMÓVEIS
 
-  const assunto = encodeURIComponent("Nova proposta de parceria - TF-NC");
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
 
-  const corpo = encodeURIComponent(
-    "Nome/Empresa: " + nome +
-    "\nPaís: " + pais +
-    "\nTelefone: " + telefone +
-    "\nE-mail: " + email +
-    "\nTipo de parceria: " + tipo +
-    "\nMensagem: " + mensagem
-  );
-
-  window.location.href =
-    "mailto:tfnccomerciogeralimportacaoexp@gmail.com?subject=" +
-    assunto + "&body=" + corpo;
+menuBtn.addEventListener("click", function() {
+menu.classList.toggle("ativo");
+menuBtn.setAttribute(
+"aria-expanded",
+menu.classList.contains("ativo")
+);
 });
+
+document.querySelectorAll(".menu a").forEach(function(link) {
+link.addEventListener("click", function() {
+menu.classList.remove("ativo");
+menuBtn.setAttribute("aria-expanded", "false");
+});
+});
+
+// BANDEIRAS AUTOMÁTICAS
+
+const paises = {
+"angola":"🇦🇴",
+"africa do sul":"🇿🇦",
+"áfrica do sul":"🇿🇦",
+"portugal":"🇵🇹",
+"brasil":"🇧🇷",
+"china":"🇨🇳",
+"estados unidos":"🇺🇸",
+"reino unido":"🇬🇧",
+"alemanha":"🇩🇪",
+"frança":"🇫🇷",
+"espanha":"🇪🇸",
+"italia":"🇮🇹",
+"itália":"🇮🇹",
+"emirados arabes unidos":"🇦🇪",
+"emirados árabes unidos":"🇦🇪",
+"moçambique":"🇲🇿",
+"mocambique":"🇲🇿",
+"namibia":"🇳🇦",
+"namíbia":"🇳🇦",
+"zambia":"🇿🇲",
+"zâmbia":"🇿🇲",
+"nigeria":"🇳🇬",
+"nigéria":"🇳🇬",
+"india":"🇮🇳",
+"índia":"🇮🇳",
+"turquia":"🇹🇷",
+"japão":"🇯🇵",
+"japao":"🇯🇵",
+"canadá":"🇨🇦",
+"canada":"🇨🇦",
+"argentina":"🇦🇷",
+"cabo verde":"🇨🇻",
+"são tomé e príncipe":"🇸🇹",
+"sao tome e principe":"🇸🇹"
+};
+
+const campoPais = document.getElementById("pais");
+const bandeira = document.getElementById("bandeira");
+
+campoPais.addEventListener("input", function() {
+const nome = campoPais.value.trim().toLowerCase();
+bandeira.textContent = paises[nome] || "🌍";
+});
+
+// FORMULÁRIO DE EMAIL
+
+document.getElementById("formParceiro")
+.addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+const nome = document.getElementById("nome").value;
+const email = document.getElementById("email").value;
+const pais = document.getElementById("pais").value;
+const telefone = document.getElementById("telefone").value;
+const tipo = document.getElementById("tipo").value;
+const area = document.getElementById("area").value;
+const mensagem = document.getElementById("mensagem").value;
+
+const assunto = encodeURIComponent(
+"Nova proposta comercial - TF-NC"
+);
+
+const corpo = encodeURIComponent(
+"PROPOSTA COMERCIAL TF-NC\n\n" +
+"Nome / Empresa: " + nome + "\n" +
+"Email: " + email + "\n" +
+"País: " + pais + "\n" +
+"Telefone: " + telefone + "\n" +
+"Tipo de contacto: " + tipo + "\n" +
+"Área de interesse: " + area + "\n\n" +
+"Proposta:\n" + mensagem
+);
+
+window.location.href =
+"mailto:tfnccomerciogeralimportacaoexp@gmail.com" +
+"?subject=" + assunto +
+"&body=" + corpo;
+
+});
+
+// ANO AUTOMÁTICO
+
+document.getElementById("ano").textContent =
+new Date().getFullYear();
+
 </script>
 
 </body>
 </html>
+
+  
+
+  
