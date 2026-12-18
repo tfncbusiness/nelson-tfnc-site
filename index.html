@@ -1,757 +1,556 @@
-
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<title>TF-NC | Comércio Geral, Importação e Exportação</title>
-<meta name="description" content="TF-NC - Comércio Geral, Exportação, Importação e Prestação de Serviços em Angola.">
-
-<style>
-:root {
---preto:#111;
---dourado:#c9a227;
---cinza:#f4f4f4;
---branco:#fff;
---texto:#333;
-}
-* {
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Arial,Helvetica,sans-serif;
-scroll-behavior:smooth;
-}
-body {
-background:#fff;
-color:var(--texto);
-line-height:1.6;
-}
-a {text-decoration:none;color:inherit;}
-header {
-background:var(--preto);
-color:white;
-position:sticky;
-top:0;
-z-index:1000;
-border-bottom:3px solid var(--dourado);
-}
-.topo {
-max-width:1200px;
-margin:auto;
-padding:14px 20px;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-.logo {
-font-size:25px;
-font-weight:bold;
-letter-spacing:2px;
-color:white;
-}
-.logo span {color:var(--dourado);}
-.logo small {
-display:block;
-font-size:10px;
-letter-spacing:4px;
-color:#ccc;
-}
-.menu {
-display:flex;
-align-items:center;
-gap:18px;
-}
-.menu a {
-color:white;
-font-size:13px;
-}
-.menu a:hover {color:var(--dourado);}
-.menu-btn {
-display:none;
-background:none;
-color:white;
-border:none;
-font-size:29px;
-cursor:pointer;
-}
-.hero {
-min-height:530px;
-display:flex;
-align-items:center;
-background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.45)),url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1800&q=85") center/cover;
-color:white;
-padding:70px 8%;
-}
-.hero-content {max-width:750px;}
-.hero h1 {
-font-size:clamp(32px,5vw,55px);
-line-height:1.15;
-margin-bottom:20px;
-}
-.hero h1 span {color:var(--dourado);}
-.hero p {
-font-size:17px;
-margin-bottom:28px;
-}
-.btn {
-display:inline-block;
-background:var(--dourado);
-color:#111;
-padding:13px 24px;
-border-radius:4px;
-font-weight:bold;
-border:1px solid var(--dourado);
-cursor:pointer;
-}
-.btn-outline {
-background:transparent;
-color:white;
-border-color:white;
-margin-left:8px;
-}
-section {
-padding:75px 7%;
-scroll-margin-top:75px;
-}
-.container {
-max-width:1150px;
-margin:auto;
-}
-.section-title {
-text-align:center;
-margin-bottom:40px;
-}
-.section-title h2 {
-font-size:30px;
-color:var(--preto);
-margin-bottom:10px;
-}
-.section-title h2 span {color:var(--dourado);}
-.linha {
-width:65px;
-height:3px;
-background:var(--dourado);
-margin:12px auto;
-}
-.sobre-grid {
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:40px;
-align-items:center;
-}
-.sobre-texto h3 {
-font-size:25px;
-margin-bottom:15px;
-color:var(--preto);
-}
-.sobre-texto p {margin-bottom:15px;}
-.sobre-imagem {
-min-height:300px;
-border-radius:8px;
-background:url("https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=85") center/cover;
-}
-.servicos {background:var(--cinza);}
-.cards {
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:22px;
-}
-.card {
-background:white;
-padding:28px 23px;
-border-radius:7px;
-border-bottom:3px solid var(--dourado);
-box-shadow:0 3px 15px rgba(0,0,0,.06);
-}
-.card .icone {
-font-size:32px;
-margin-bottom:15px;
-}
-.card h3 {
-color:var(--preto);
-margin-bottom:10px;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TF.NC — Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; }
+    .bg-navy { background-color: #0b1f3a; }
+    .text-navy { color: #0b1f3a; }
+    .bg-gold { background-color: #c9972e; }
+    .text-gold { color: #c9972e; }
+    .border-gold { border-color: #c9972e; }
+    .hover\:bg-gold-dark:hover { background-color: #b08222; }
+  </style>
 </head>
-
-<body>
-
-<header>
-<div class="topo">
-<a href="#inicio" class="logo">
-TF-NC
-<small>COMÉRCIO GERAL</small>
-</a>
-
-<button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
-
-<nav class="menu" id="menu">
-<a href="#inicio">Início</a>
-<a href="#sobre">Empresa</a>
-<a href="#servicos">Serviços</a>
-<a href="#parceiros">Parceiros</a>
-<a href="#futurelife">FUTURELIFE</a>
-<a href="#negociacao">Negociação</a>
-<a href="#contactos">Contactos</a>
-</nav>
-</div>
-</header>
-
-<main>
-
-<section class="hero" id="inicio">
-<div class="hero-content">
-<h1>Conectamos Angola <span>aos mercados internacionais.</span></h1>
-<p>
-Soluções comerciais, importação, exportação,
-distribuição e prestação de serviços.
-Construímos relações comerciais sustentáveis
-com parceiros nacionais e internacionais.
-</p>
-<a href="#sobre" class="btn">Conheça a TF-NC</a>
-<a href="#negociacao" class="btn btn-outline">Seja nosso parceiro</a>
-</div>
-</section>
-
-<section id="sobre">
-<div class="container">
-<div class="section-title">
-<h2>Sobre a <span>TF-NC</span></h2>
-<div class="linha"></div>
-<p>Identidade, compromisso e visão empresarial.</p>
-</div>
-
-<div class="sobre-grid">
-<div class="sobre-texto">
-<h3>Uma empresa orientada para oportunidades.</h3>
-<p>
-A TF-NC Comércio Geral, Exportação, Importação
-e Prestação de Serviços, LDA é uma iniciativa
-empresarial angolana orientada para o desenvolvimento
-de relações comerciais e identificação de oportunidades
-de negócio.
-</p>
-<p>
-Procuramos estabelecer parcerias estratégicas com
-empresas nacionais e internacionais, promovendo
-soluções comerciais adaptadas às necessidades
-do mercado angolano.
-</p>
-<p>
-A nossa atuação assenta na transparência,
-responsabilidade, confiança e compromisso
-com os nossos parceiros.
-</p>
-</div>
-<div class="sobre-imagem"></div>
-</div>
-</div>
-</section>
-
-<section class="servicos" id="servicos">
-<div class="container">
-<div class="section-title">
-<h2>Áreas de <span>Atuação</span></h2>
-<div class="linha"></div>
-<p>Serviços e soluções comerciais.</p>
-</div>
-
-<div class="cards">
-<div class="card">
-<div class="icone">🌍</div>
-<h3>Importação</h3>
-<p>Identificação de fabricantes e fornecedores internacionais para aquisição de produtos destinados ao mercado angolano.</p>
-</div>
-
-<div class="card">
-<div class="icone">🚢</div>
-<h3>Exportação</h3>
-<p>Desenvolvimento de oportunidades comerciais para promoção e comercialização de produtos nos mercados internacionais.</p>
-</div>
-
-<div class="card">
-<div class="icone">🤝</div>
-<h3>Representação Comercial</h3>
-<p>Aproximação entre fabricantes, marcas, distribuidores, clientes e potenciais parceiros comerciais.</p>
-</div>
-
-<div class="card">
-<div class="icone">📦</div>
-<h3>Distribuição</h3>
-<p>Desenvolvimento de soluções de fornecimento e distribuição de produtos no mercado nacional.</p>
-</div>
-
-<div class="card">
-<div class="icone">🏢</div>
-<h3>Comércio Geral</h3>
-<p>Comercialização de produtos e desenvolvimento de oportunidades em diferentes segmentos de atividade económica.</p>
-</div>
-
-<div class="card">
-<div class="icone">💼</div>
-<h3>Prestação de Serviços</h3>
-<p>Serviços de apoio comercial, intermediação e outras atividades enquadradas no objeto social da empresa.</p>
-</div>
-</div>
-</div>
-</section>
-
-
-<!-- PARCEIROS -->
-
-<section id="parceiros">
-<div class="container">
-
-<div class="section-title">
-<h2>Rede de <span>Parceiros</span></h2>
-<div class="linha"></div>
-<p>Conectamos oportunidades comerciais nacionais e internacionais.</p>
-</div>
-
-<div class="parceiro-box">
-<h3>🇦🇴 Parceiros Nacionais</h3>
-<p>
-Procuramos estabelecer relações comerciais com empresas,
-fornecedores, distribuidores, supermercados, indústrias
-e instituições que operam em Angola.
-</p>
-
-<div class="parceiro-lista">
-<div class="parceiro-item">Fornecedores nacionais</div>
-<div class="parceiro-item">Distribuidores</div>
-<div class="parceiro-item">Supermercados</div>
-<div class="parceiro-item">Empresas industriais</div>
-<div class="parceiro-item">Clientes institucionais</div>
-</div>
-</div>
-
-<div class="parceiro-box">
-<h3>🌐 Parceiros Internacionais</h3>
-<p>
-Procuramos fabricantes, marcas, exportadores e distribuidores
-interessados em desenvolver oportunidades comerciais em Angola.
-</p>
-
-<div class="parceiro-lista">
-<div class="parceiro-item">África do Sul</div>
-<div class="parceiro-item">Portugal</div>
-<div class="parceiro-item">Brasil</div>
-<div class="parceiro-item">China</div>
-<div class="parceiro-item">Emirados Árabes Unidos</div>
-<div class="parceiro-item">Outros mercados</div>
-</div>
-</div>
-
-</div>
-</section>
-
-<!-- FUTURELIFE -->
-
-<section class="futurelife" id="futurelife">
-<div class="container">
-
-<div class="section-title">
-<h2>Oportunidade Comercial <span>FUTURELIFE</span></h2>
-<div class="linha"></div>
-</div>
-
-<div class="futurelife-intro">
-<p>
-A TF-NC pretende desenvolver uma oportunidade comercial
-relacionada com a marca FUTURELIFE, com foco no mercado
-angolano e na identificação de soluções de fornecimento,
-distribuição e representação.
-</p>
-
-<br>
-
-<p>
-O objetivo é estabelecer contacto institucional com os
-responsáveis comerciais da marca, conhecer as condições
-de fornecimento, os requisitos de distribuição e as
-possibilidades de colaboração empresarial.
-</p>
-</div>
-
-<div class="futurelife-grid">
-
-<div class="produto">
-<h3>High Energy</h3>
-<p>Produto da linha de nutrição energética.</p>
-</div>
-
-<div class="produto">
-<h3>Smart Oats</h3>
-<p>Produto à base de aveia.</p>
-</div>
-
-<div class="produto">
-<h3>High Energy Shake</h3>
-<p>Produto da linha de shakes energéticos.</p>
-</div>
-
-<div class="produto">
-<h3>Beauty Food Collagen 28 Day</h3>
-<p>Produto da linha de beleza e nutrição.</p>
-</div>
-
-<div class="produto">
-<h3>High Protein</h3>
-<p>Produto da linha de proteínas.</p>
-</div>
-
-<div class="produto">
-<h3>Crunch Granola</h3>
-<p>Produto da linha de granola.</p>
-</div>
-
-<div class="produto">
-<h3>Mother Food</h3>
-<p>Produto da linha de nutrição materna.</p>
-</div>
-
-<div class="produto">
-<h3>Bran + Flakes</h3>
-<p>Produto da linha de cereais e fibras.</p>
-</div>
-
-</div>
-
-<p class="futurelife-nota">
-Os produtos e a marca FUTURELIFE são propriedade
-dos respetivos titulares. A apresentação desta
-oportunidade não constitui declaração de representação
-ou distribuição oficialmente autorizada.
-</p>
-
-<div style="text-align:center;margin-top:30px;">
-<a href="#negociacao" class="btn">
-Contactar sobre FUTURELIFE
-</a>
-</div>
-
-</div>
-</section>
-
-
-<!-- FORMULÁRIO DE NEGOCIAÇÃO -->
-
-<section class="negociacao" id="negociacao">
-<div class="container">
-
-<div class="section-title">
-<h2>Negociação e <span>Parcerias</span></h2>
-<div class="linha"></div>
-<p>Entre em contacto com a TF-NC para apresentar a sua proposta comercial.</p>
-</div>
-
-<form class="formulario" id="formParceiro">
-
-<h3>Formulário de contacto empresarial</h3>
-
-<div class="form-grid">
-
-<div class="campo">
-<label>Nome completo / Empresa</label>
-<input type="text" id="nome" required placeholder="Nome ou empresa">
-</div>
-
-<div class="campo">
-<label>Email</label>
-<input type="email" id="email" required placeholder="email@empresa.com">
-</div>
-
-<div class="campo largura-total">
-<label>País de origem</label>
-<div class="pais-grupo">
-<div class="bandeira" id="bandeira">🌍</div>
-<input list="listaPaises" id="pais" required placeholder="Escreva o nome do país">
-<datalist id="listaPaises">
-<option value="Angola">
-<option value="África do Sul">
-<option value="Portugal">
-<option value="Brasil">
-<option value="China">
-<option value="Estados Unidos">
-<option value="Reino Unido">
-<option value="Alemanha">
-<option value="França">
-<option value="Espanha">
-<option value="Itália">
-<option value="Emirados Árabes Unidos">
-<option value="Moçambique">
-<option value="Namíbia">
-<option value="Zâmbia">
-<option value="Nigéria">
-<option value="Índia">
-<option value="Turquia">
-<option value="Japão">
-<option value="Canadá">
-<option value="Argentina">
-<option value="Cabo Verde">
-<option value="São Tomé e Príncipe">
-</datalist>
-</div>
-</div>
-
-<div class="campo">
-<label>Telefone / WhatsApp</label>
-<input type="tel" id="telefone" placeholder="+244 ...">
-</div>
-
-<div class="campo">
-<label>Tipo de contacto</label>
-<select id="tipo" required>
-<option value="">Selecione</option>
-<option>Fornecedor</option>
-<option>Fabricante</option>
-<option>Distribuidor</option>
-<option>Representante comercial</option>
-<option>Cliente</option>
-<option>Investidor</option>
-<option>Outro</option>
-</select>
-</div>
-
-<div class="campo largura-total">
-<label>Área de interesse</label>
-<select id="area" required>
-<option value="">Selecione a área</option>
-<option>Importação</option>
-<option>Exportação</option>
-<option>Comércio Geral</option>
-<option>Representação Comercial</option>
-<option>Distribuição</option>
-<option>FUTURELIFE</option>
-<option>Prestação de Serviços</option>
-<option>Outra oportunidade</option>
-</select>
-</div>
-
-<div class="campo largura-total">
-<label>Apresentação da proposta</label>
-<textarea id="mensagem" required placeholder="Descreva a sua empresa, produtos ou proposta de parceria..."></textarea>
-</div>
-
-<div class="campo largura-total">
-<button type="submit" class="btn">Enviar proposta por email</button>
-</div>
-
-</div>
-</form>
-</div>
-</section>
-
-<!-- CONTACTOS -->
-
-<section class="contactos" id="contactos">
-<div class="container">
-
-<div class="section-title">
-<h2>Contactos <span>Institucionais</span></h2>
-<div class="linha"></div>
-<p>Estamos disponíveis para receber propostas e estabelecer parcerias.</p>
-</div>
-
-<div class="contactos-grid">
-
-<div class="contacto-card">
-<div class="icone">📍</div>
-<h3>Localização</h3>
-<p>Rua General Monteiro, s/n.º</p>
-<p>Município do Hoji-Ya-Henda</p>
-<p>Luanda, Angola</p>
-</div>
-
-<div class="contacto-card">
-<div class="icone">📞</div>
-<h3>Telefone / WhatsApp</h3>
-<p>+244 925 199 386</p>
-</div>
-
-<div class="contacto-card">
-<div class="icone">✉️</div>
-<h3>Email institucional</h3>
-<p>tfnccomerciogeralimportacaoexp@gmail.com</p>
-</div>
-
-</div>
-</div>
-</section>
-
-</main>
-
-<!-- RODAPÉ -->
-
-<footer>
-<div class="footer-grid">
-
-<div>
-<h3>TF-NC</h3>
-<p>
-Comércio Geral, Exportação, Importação
-e Prestação de Serviços, LDA.
-</p>
-<p style="margin-top:12px;">
-Conectando oportunidades comerciais
-entre Angola e os mercados internacionais.
-</p>
-</div>
-
-<div class="footer-links">
-<h3>Navegação</h3>
-<a href="#inicio">Início</a>
-<a href="#sobre">Sobre a empresa</a>
-<a href="#servicos">Serviços</a>
-<a href="#parceiros">Parceiros</a>
-<a href="#futurelife">FUTURELIFE</a>
-<a href="#negociacao">Negociação</a>
-</div>
-
-<div>
-<h3>Contactos</h3>
-<p>NIF: 3000163139</p>
-<p>Telefone: +244 925 199 386</p>
-<p>Luanda, Angola</p>
-<p>tfnccomerciogeralimportacaoexp@gmail.com</p>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-<p>© <span id="ano"></span> TF-NC. Todos os direitos reservados.</p>
-<p>Comércio Geral | Importação | Exportação | Serviços</p>
-</div>
-</footer>
-
-<!-- WHATSAPP -->
-
-<a class="whatsapp"
-href="https://wa.me/244925199386"
-target="_blank"
-rel="noopener"
-aria-label="Contactar pelo WhatsApp">☏</a>
-
-<!-- JAVASCRIPT -->
-
-<script>
-
-// MENU PARA TELEMÓVEIS
-
-const menuBtn = document.getElementById("menuBtn");
-const menu = document.getElementById("menu");
-
-menuBtn.addEventListener("click", function() {
-menu.classList.toggle("ativo");
-menuBtn.setAttribute(
-"aria-expanded",
-menu.classList.contains("ativo")
-);
-});
-
-document.querySelectorAll(".menu a").forEach(function(link) {
-link.addEventListener("click", function() {
-menu.classList.remove("ativo");
-menuBtn.setAttribute("aria-expanded", "false");
-});
-});
-
-// BANDEIRAS AUTOMÁTICAS
-
-const paises = {
-"angola":"🇦🇴",
-"africa do sul":"🇿🇦",
-"áfrica do sul":"🇿🇦",
-"portugal":"🇵🇹",
-"brasil":"🇧🇷",
-"china":"🇨🇳",
-"estados unidos":"🇺🇸",
-"reino unido":"🇬🇧",
-"alemanha":"🇩🇪",
-"frança":"🇫🇷",
-"espanha":"🇪🇸",
-"italia":"🇮🇹",
-"itália":"🇮🇹",
-"emirados arabes unidos":"🇦🇪",
-"emirados árabes unidos":"🇦🇪",
-"moçambique":"🇲🇿",
-"mocambique":"🇲🇿",
-"namibia":"🇳🇦",
-"namíbia":"🇳🇦",
-"zambia":"🇿🇲",
-"zâmbia":"🇿🇲",
-"nigeria":"🇳🇬",
-"nigéria":"🇳🇬",
-"india":"🇮🇳",
-"índia":"🇮🇳",
-"turquia":"🇹🇷",
-"japão":"🇯🇵",
-"japao":"🇯🇵",
-"canadá":"🇨🇦",
-"canada":"🇨🇦",
-"argentina":"🇦🇷",
-"cabo verde":"🇨🇻",
-"são tomé e príncipe":"🇸🇹",
-"sao tome e principe":"🇸🇹"
-};
-
-const campoPais = document.getElementById("pais");
-const bandeira = document.getElementById("bandeira");
-
-campoPais.addEventListener("input", function() {
-const nome = campoPais.value.trim().toLowerCase();
-bandeira.textContent = paises[nome] || "🌍";
-});
-
-// FORMULÁRIO DE EMAIL
-
-document.getElementById("formParceiro")
-.addEventListener("submit", function(event) {
-
-event.preventDefault();
-
-const nome = document.getElementById("nome").value;
-const email = document.getElementById("email").value;
-const pais = document.getElementById("pais").value;
-const telefone = document.getElementById("telefone").value;
-const tipo = document.getElementById("tipo").value;
-const area = document.getElementById("area").value;
-const mensagem = document.getElementById("mensagem").value;
-
-const assunto = encodeURIComponent(
-"Nova proposta comercial - TF-NC"
-);
-
-const corpo = encodeURIComponent(
-"PROPOSTA COMERCIAL TF-NC\n\n" +
-"Nome / Empresa: " + nome + "\n" +
-"Email: " + email + "\n" +
-"País: " + pais + "\n" +
-"Telefone: " + telefone + "\n" +
-"Tipo de contacto: " + tipo + "\n" +
-"Área de interesse: " + area + "\n\n" +
-"Proposta:\n" + mensagem
-);
-
-window.location.href =
-"mailto:tfnccomerciogeralimportacaoexp@gmail.com" +
-"?subject=" + assunto +
-"&body=" + corpo;
-
-});
-
-// ANO AUTOMÁTICO
-
-document.getElementById("ano").textContent =
-new Date().getFullYear();
-
-</script>
-
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy/95 backdrop-blur border-b border-white/10 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-gold flex items-center justify-center font-extrabold text-navy text-lg tracking-tight shadow-md">
+          TF.NC
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-base sm:text-lg tracking-wide">TF.NC, LDA.</div>
+          <div class="text-[11px] text-slate-300 uppercase tracking-widest hidden sm:block">Comércio Geral • Import &amp; Export</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#sobre" class="hover:text-gold transition">Sobre Nós</a>
+        <a href="#servicos" class="hover:text-gold transition">Serviços</a>
+        <a href="#parceiros" class="hover:text-gold transition">Parceiros</a>
+        <a href="#faq" class="hover:text-gold transition">FAQ</a>
+        <a href="#contactos" class="px-4 py-2 rounded-lg bg-gold text-navy font-semibold hover:bg-gold-dark transition shadow">
+          Contactos &amp; Parcerias
+        </a>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none" aria-label="Abrir menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-navy border-t border-white/10 px-4 py-4 space-y-3 text-sm">
+      <a href="#sobre" class="block py-1.5 text-slate-200 hover:text-gold">Sobre Nós</a>
+      <a href="#servicos" class="block py-1.5 text-slate-200 hover:text-gold">Serviços</a>
+      <a href="#parceiros" class="block py-1.5 text-slate-200 hover:text-gold">Parceiros</a>
+      <a href="#faq" class="block py-1.5 text-slate-200 hover:text-gold">FAQ</a>
+      <a href="#contactos" class="block text-center py-2.5 rounded-lg bg-gold text-navy font-semibold">Contactos &amp; Parcerias</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="pt-28 pb-20 sm:pt-36 sm:pb-28 bg-navy text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-navy via-[#112d54] to-[#081629] opacity-95"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-amber-300">
+          <span>🇦🇴</span> Angola &amp; Mercados Internacionais • NIF: 3000163139
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight">
+          Solidez Institucional em <span class="text-gold">Comércio Geral</span>, Importação &amp; Exportação
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          A <strong>TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</strong> conecta fornecedores internacionais e empresas nacionais com rigor logístico, transparência contratual e foco em parcerias duradouras.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#contactos" class="px-6 py-3.5 rounded-xl bg-gold text-navy font-bold text-sm hover:bg-gold-dark transition shadow-lg">
+            Falar com a Direção / Parcerias
+          </a>
+          <a href="#servicos" class="px-6 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white font-semibold text-sm hover:bg-white/20 transition">
+            Conhecer Áreas de Atuação
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl font-extrabold text-gold">+100%</div>
+          <div class="text-sm text-slate-300 mt-1">Compromisso com conformidade legal e fiscal em Angola</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl font-extrabold text-gold">2 Canais</div>
+          <div class="text-sm text-slate-300 mt-1">Atendimento direto com a Administração e Direção Técnica</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl font-extrabold text-gold">Global</div>
+          <div class="text-sm text-slate-300 mt-1">Comunicação multicanal (E-mail, SMS e WhatsApp) com parceiros</div>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl font-extrabold text-gold">Luanda</div>
+          <div class="text-sm text-slate-300 mt-1">Sede operacional no Município do Hoji-Ya-Henda</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Nós -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Sobre a TF.NC</div>
+        <h2 class="text-3xl font-extrabold text-navy">Estrutura corporativa orientada para resultados e confiança</h2>
+        <p class="text-slate-600 leading-relaxed">
+          Sediada em Luanda, Angola, a <strong>TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</strong> atua na intermediação comercial, abastecimento corporativo, importação de bens de consumo e prestação de serviços especializados para entidades públicas e privadas.
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-navy mb-1">Missão</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Fornecer produtos e serviços com qualidade, pontualidade e excelência operacional.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-navy mb-1">Visão</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Consolidar a TF.NC como parceiro de referência no comércio nacional e internacional.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-slate-50 border border-slate-200">
+            <h3 class="font-bold text-navy mb-1">Valores</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Ética, transparência contratual, rigor técnico e compromisso com o cliente.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cartão de Dados Legais & Institucionais -->
+      <div class="lg:col-span-5 bg-navy text-white rounded-2xl p-7 shadow-xl space-y-5">
+        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-gold font-semibold">Dados Legais &amp; Institucionais</div>
+            <h3 class="text-lg font-bold mt-0.5">Identificação Oficial</h3>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-white/10 text-xs font-mono">NIF: 3000163139</span>
+        </div>
+
+        <div class="space-y-4 text-sm">
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-wide">Denominação Social</div>
+            <div class="font-medium mt-0.5">TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.</div>
+          </div>
+
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-wide">Sede Institucional</div>
+            <div class="font-medium mt-0.5">Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola</div>
+          </div>
+
+          <div>
+            <div class="text-slate-400 text-xs uppercase tracking-wide">E-mail Geral</div>
+            <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-amber-300 hover:underline break-all">
+              Tfnccomerciogeralimportacaoexp@gmail.com
+            </a>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 space-y-3">
+            <div>
+              <div class="text-xs text-gold font-semibold uppercase tracking-wide">Representante Legal • Director Administrativo e Sócio</div>
+              <div class="font-bold text-white">Nelson Domingos Cassoma</div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs text-slate-300 mt-1">
+                <a href="tel:+244925199386" class="hover:text-gold">+244 925 199 386</a>
+                <span class="hidden sm:inline text-white/30">•</span>
+                <a href="https://wa.me/244925199386" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">WhatsApp</a>
+              </div>
+              <a href="mailto:nelsondomingoscassoma@gmail.com" class="text-xs text-amber-300 hover:underline break-all block mt-0.5">
+                nelsondomingoscassoma@gmail.com
+              </a>
+            </div>
+
+            <div class="pt-2 border-t border-white/10">
+              <div class="text-xs text-gold font-semibold uppercase tracking-wide">Director Técnico e Sócio</div>
+              <div class="font-bold text-white">Tomás Mateus Futa</div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs text-slate-300 mt-1">
+                <a href="tel:+244923242939" class="hover:text-gold">+244 923 242 939</a>
+                <span class="hidden sm:inline text-white/30">•</span>
+                <a href="https://wa.me/244923242939" target="_blank" rel="noopener" class="text-emerald-400 hover:underline">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos" class="py-20 bg-slate-50 border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Áreas de Atuação</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-2">Soluções Comerciais &amp; Técnicas Integradas</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">
+          Atendemos operações de importação, exportação, distribuição e prestação de serviços com acompanhamento dedicado.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🌐</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Importação &amp; Exportação</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Prospeção de fabricantes, negociação internacional, logística aduaneira e introdução de produtos no mercado angolano.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">📦</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Comércio Geral &amp; Distribuição</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Fornecimento contínuo de bens alimentares, produtos de consumo e equipamentos para retalho e empresas.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🛠️</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Prestação de Serviços</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Apoio técnico, logística operacional e soluções personalizadas conforme as necessidades de cada contrato.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="w-12 h-12 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-bold text-xl mb-4">🤝</div>
+          <h3 class="font-bold text-navy text-lg mb-2">Parcerias Corporativas</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Estruturação de alianças comerciais sólidas com distribuidores nacionais e marcas internacionais.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parceiros -->
+  <section id="parceiros" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <div class="text-gold font-bold text-xs uppercase tracking-widest">Rede de Cooperação</div>
+          <h2 class="text-3xl font-extrabold text-navy mt-2">Parceiros Nacionais &amp; Internacionais</h2>
+          <p class="text-slate-600 mt-2 text-sm">Filtre por âmbito geográfico ou candidate a sua empresa a integrar a nossa rede.</p>
+        </div>
+
+        <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 self-start">
+          <button onclick="filterPartners('all')" data-filter="all" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold bg-navy text-white transition">Todos</button>
+          <button onclick="filterPartners('nacional')" data-filter="nacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Nacionais</button>
+          <button onclick="filterPartners('internacional')" data-filter="internacional" class="partner-tab px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-navy transition">Internacionais</button>
+        </div>
+      </div>
+
+      <div id="partnersGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="partner-card nacional p-6 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 mb-3">🇦🇴 Parceiro Nacional</span>
+            <h3 class="font-bold text-navy text-lg">Distribuição &amp; Retalho</h3>
+            <p class="text-sm text-slate-600 mt-1">Espaço reservado para redes de supermercados, grossistas e operadores logísticos em Angola.</p>
+          </div>
+          <a href="#contactos" class="text-xs font-bold text-gold hover:underline mt-4 inline-block">Registar parceria nacional →</a>
+        </div>
+
+        <div class="partner-card internacional p-6 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800 mb-3">🌍 Parceiro Internacional</span>
+            <h3 class="font-bold text-navy text-lg">Fabricantes &amp; Exportadores</h3>
+            <p class="text-sm text-slate-600 mt-1">Cooperação direta com indústrias da África do Sul, Europa, América Latina e Ásia.</p>
+          </div>
+          <a href="#contactos" class="text-xs font-bold text-gold hover:underline mt-4 inline-block">Tornar-se fornecedor internacional →</a>
+        </div>
+
+        <div class="partner-card nacional p-6 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 mb-3">🇦🇴 Parceiro Nacional</span>
+            <h3 class="font-bold text-navy text-lg">Instituições &amp; Empresas</h3>
+            <p class="text-sm text-slate-600 mt-1">Fornecimento institucional, projetos comunitários e contratos corporativos em todo o país.</p>
+          </div>
+          <a href="#contactos" class="text-xs font-bold text-gold hover:underline mt-4 inline-block">Solicitar proposta comercial →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contactos & Comunicações -->
+  <section id="contactos" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10">
+      <!-- Info lateral -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <div class="text-gold font-bold text-xs uppercase tracking-widest">Contactos Diretos</div>
+          <h2 class="text-3xl font-extrabold text-navy mt-2">Fale com a TF.NC</h2>
+          <p class="text-slate-600 mt-2 text-sm">
+            Escolha o canal mais conveniente ou preencha o formulário ao lado indicando como prefere receber as nossas comunicações (E-mail, SMS ou WhatsApp).
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-gold uppercase tracking-wide">E-mail Geral da Empresa</div>
+            <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-sm font-semibold text-navy hover:underline break-all block mt-1">
+              Tfnccomerciogeralimportacaoexp@gmail.com
+            </a>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-gold uppercase tracking-wide">Representante Legal • Director Administrativo e Sócio</div>
+            <div class="font-bold text-navy mt-1">Nelson Domingos Cassoma</div>
+            <a href="mailto:nelsondomingoscassoma@gmail.com" class="text-xs text-slate-600 hover:underline break-all block mt-0.5">
+              nelsondomingoscassoma@gmail.com
+            </a>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <a href="tel:+244925199386" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:opacity-90">
+                📞 +244 925 199 386
+              </a>
+              <a href="https://wa.me/244925199386" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-gold uppercase tracking-wide">Director Técnico e Sócio</div>
+            <div class="font-bold text-navy mt-1">Tomás Mateus Futa</div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <a href="tel:+244923242939" class="px-3 py-1.5 rounded-lg bg-navy text-white text-xs font-semibold hover:opacity-90">
+                📞 +244 923 242 939
+              </a>
+              <a href="https://wa.me/244923242939" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">
+                WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm text-xs text-slate-600">
+            <strong class="text-navy">NIF:</strong> 3000163139 &nbsp;|&nbsp;
+            <strong class="text-navy">Sede:</strong> Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulário -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-9 border border-slate-200 shadow-sm">
+        <h3 class="text-xl font-bold text-navy mb-1">Registo de Contacto &amp; Preferências de Comunicação</h3>
+        <p class="text-xs text-slate-500 mb-6">Preencha os seus dados para receber propostas, atualizações ou contacto da nossa direção.</p>
+
+        <form id="contactForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo / Responsável *</label>
+              <input type="text" required placeholder="Ex.: João Silva" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Empresa / Instituição</label>
+              <input type="text" placeholder="Ex.: Empresa, LDA." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Profissional *</label>
+              <input type="email" required placeholder="nome@empresa.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de Parceiro</label>
+              <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none">
+                <option>Parceiro Nacional (Angola)</option>
+                <option>Parceiro Internacional</option>
+                <option>Cliente Corporativo</option>
+                <option>Fornecedor / Fabricante</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Telefone com código de país e bandeira -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / SMS / WhatsApp *</label>
+            <div class="flex gap-2">
+              <select id="countryCode" class="w-40 sm:w-44 px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-amber-400 outline-none">
+                <option value="+244" selected>🇦🇴 +244 (Angola)</option>
+                <option value="+351">🇵🇹 +351 (Portugal)</option>
+                <option value="+27">🇿🇦 +27 (África do Sul)</option>
+                <option value="+55">🇧🇷 +55 (Brasil)</option>
+                <option value="+258">🇲🇿 +258 (Moçambique)</option>
+                <option value="+238">🇨🇻 +238 (Cabo Verde)</option>
+                <option value="+1">🇺🇸 +1 (EUA/Canadá)</option>
+                <option value="+44">🇬🇧 +44 (Reino Unido)</option>
+                <option value="+33">🇫🇷 +33 (França)</option>
+                <option value="+34">🇪🇸 +34 (Espanha)</option>
+                <option value="+86">🇨🇳 +86 (China)</option>
+                <option value="+971">🇦🇪 +971 (Emirados)</option>
+              </select>
+              <input type="tel" required placeholder="925 000 000" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+            </div>
+          </div>
+
+          <!-- Preferências de comunicação -->
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-2">Como deseja receber comunicações da TF.NC?</label>
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
+                <input type="checkbox" checked class="accent-amber-600" /> E-mail
+              </label>
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
+                <input type="checkbox" checked class="accent-amber-600" /> WhatsApp
+              </label>
+              <label class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
+                <input type="checkbox" class="accent-amber-600" /> SMS
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Assunto / Mensagem *</label>
+            <textarea rows="4" required placeholder="Descreva a sua proposta, pedido de cotação ou interesse de parceria..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none"></textarea>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-navy text-white font-bold text-sm hover:bg-[#133159] transition shadow-md">
+            Enviar Mensagem / Registar Contacto
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <div class="text-gold font-bold text-xs uppercase tracking-widest">Perguntas Frequentes</div>
+        <h2 class="text-3xl font-extrabold text-navy mt-2">Dúvidas Comuns</h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
+            A TF.NC trabalha com parceiros fora de Angola?
+            <span class="text-gold font-bold">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Sim. Estabelecemos parcerias comerciais com fabricantes, exportadores e distribuidores internacionais, com comunicação dedicada por e-mail, SMS e WhatsApp.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
+            Qual é o NIF e a localização oficial da empresa?
+            <span class="text-gold font-bold">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            O NIF da TF.NC é <strong>3000163139</strong> e a nossa sede está situada na Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
+          </p>
+        </details>
+
+        <details class="group bg-slate-50 border border-slate-200 rounded-xl p-5">
+          <summary class="font-semibold text-navy cursor-pointer list-none flex justify-between items-center">
+            Como posso falar diretamente com a direção?
+            <span class="text-gold font-bold">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Pode contactar o Representante Legal / Director Administrativo <strong>Nelson Domingos Cassoma</strong> (+244 925 199 386) ou o Director Técnico <strong>Tomás Mateus Futa</strong> (+244 923 242 939) por chamada ou WhatsApp.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-navy text-slate-300 pt-14 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-lg bg-gold flex items-center justify-center font-extrabold text-navy">TF.NC</div>
+          <div class="font-bold text-white text-base">TF.NC, LDA.</div>
+        </div>
+        <p class="text-xs leading-relaxed text-slate-400">
+          TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA.<br>
+          NIF: 3000163139<br>
+          Rua General Monteiro, s/n.º, Município do Hoji-Ya-Henda, Luanda, Angola.
+        </p>
+      </div>
+
+      <div class="text-xs space-y-2">
+        <div class="text-white font-bold uppercase tracking-wider mb-3">Contactos Oficiais</div>
+        <div>Geral: <a href="mailto:Tfnccomerciogeralimportacaoexp@gmail.com" class="text-amber-300 hover:underline break-all">Tfnccomerciogeralimportacaoexp@gmail.com</a></div>
+        <div>Nelson Domingos Cassoma (Dir. Admin.): <a href="tel:+244925199386" class="hover:text-gold">+244 925 199 386</a></div>
+        <div>Tomás Mateus Futa (Dir. Técnico): <a href="tel:+244923242939" class="hover:text-gold">+244 923 242 939</a></div>
+      </div>
+
+      <div class="text-xs">
+        <div class="text-white font-bold uppercase tracking-wider mb-3">Navegação Rápida</div>
+        <ul class="space-y-2">
+          <li><a href="#sobre" class="hover:text-gold">Sobre Nós</a></li>
+          <li><a href="#servicos" class="hover:text-gold">Serviços</a></li>
+          <li><a href="#parceiros" class="hover:text-gold">Parceiros</a></li>
+          <li><a href="#contactos" class="hover:text-gold">Contactos &amp; Parcerias</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-center text-xs text-slate-500">
+      © 2026 TF – NC Comércio Geral, Exportação, Importação e Prestação de Serviços, LDA. Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <!-- Modal de Confirmação -->
+  <div id="successModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-7 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl font-bold mb-4">✓</div>
+      <h3 class="text-xl font-bold text-navy">Registo Enviado com Sucesso!</h3>
+      <p class="text-sm text-slate-600 mt-2">
+        Obrigado por entrar em contacto com a <strong>TF.NC</strong>. A nossa direção irá responder pelos canais selecionados.
+      </p>
+      <button onclick="closeModal()" class="mt-6 px-6 py-2.5 rounded-xl bg-navy text-white text-sm font-semibold hover:opacity-90">
+        Fechar
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Partner filter
+    function filterPartners(type) {
+      document.querySelectorAll('.partner-tab').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.classList.add('bg-navy', 'text-white');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-navy', 'text-white');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      document.querySelectorAll('.partner-card').forEach(card => {
+        if (type === 'all' || card.classList.contains(type)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // Form submit
+    const form = document.getElementById('contactForm');
+    const modal = document.getElementById('successModal');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modal.classList.remove('hidden');
+      form.reset();
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+  </script>
 </body>
 </html>
-
-  
-
-  
